@@ -12,13 +12,17 @@ Você vai precisar do Node e do MySQL.
 
 ## Banco de dados
 Uma marca pode ter vários perfumes, mas cada perfume é de uma marca só (1:N). Tem também a tabela de usuários, para o login.
+### MER
+![MER](docs/mer.png)
+
+### DER
+![DER](docs/der.png)
 
 ## Arquitetura
 Usei MVC sem a view:
 - `routes`: vê a URL e o método e chama a função certa
 - `controllers`: confere os dados e responde
 - `models`: é a única parte que mexe no banco
-
 Gostei de separar porque, quando dá erro, fica mais fácil saber onde procurar.
 
 ## Endpoints
@@ -43,9 +47,7 @@ Para testar como admin: `admin@email.com` e senha `admin123`. Mande o token no c
 
 ## Referências
 NODE.JS. HTTP. Disponível em: https://nodejs.org/api/http.html. Acesso em: 8 dez. 2026.
-
 MYSQL2. Documentation. Disponível em: https://sidorares.github.io/node-mysql2/docs. Acesso em: 8 dez. 2026.
-
 MOZILLA. HTTP response status codes. Disponível em: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status. Acesso em: 8 dez. 2026.
 
 ## Declaração de uso de IA
