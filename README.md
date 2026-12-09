@@ -50,6 +50,9 @@ NODE.JS. HTTP. Disponível em: https://nodejs.org/api/http.html. Acesso em: 8 de
 MYSQL2. Documentation. Disponível em: https://sidorares.github.io/node-mysql2/docs. Acesso em: 8 dez. 2026.
 MOZILLA. HTTP response status codes. Disponível em: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status. Acesso em: 8 dez. 2026.
 
+## Collection
+O arquivo está em `docs/collection/perfume-api.json`. No Postman, clique em **Import** e escolha esse arquivo. Rode o "Login admin" antes das rotas de cadastrar, editar e apagar.
+
 ## Declaração de uso de IA
 ANTHROPIC. Claude (Claude Sonnet 5.5). Ferramenta de inteligência artificial generativa.
 Data de uso: 08 e 09 dez. 2026.
