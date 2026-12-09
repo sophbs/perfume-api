@@ -1,7 +1,7 @@
 # Perfume API
 
 ## Sobre o projeto
-Essa é uma API de perfumes. Dá pra ver, cadastrar, editar e apagar perfumes, e cada um tem a sua marca.
+Essa é uma API de perfumes. Escolhi esse tema porque queria um assunto diferente e simples de organizar, com marcas e produtos que a maioria das pessoas conhece.
 
 ## Como rodar
 Você vai precisar do Node e do MySQL.

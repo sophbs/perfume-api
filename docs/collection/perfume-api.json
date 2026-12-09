@@ -1,0 +1,25 @@
+{
+  "info": {"name": "Perfume API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key": "baseUrl", "value": "http://localhost:3000"}, {"key": "token", "value": ""}, {"key": "perfumeId", "value": "1"}],
+  "item": [
+    {"name": "Auth", "item": [
+      {"name": "Cadastro", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{baseUrl}}/register", "body": {"mode": "raw", "raw": "{\"name\": \"Maria\", \"email\": \"maria@email.com\", \"password\": \"123456\"}"}}},
+      {"name": "Login admin", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{baseUrl}}/login", "body": {"mode": "raw", "raw": "{\"email\": \"admin@email.com\", \"password\": \"admin123\"}"}}, "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.collectionVariables.set('token', pm.response.json().token);"]}}]},
+      {"name": "Erro 409 - email repetido", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{baseUrl}}/register", "body": {"mode": "raw", "raw": "{\"name\": \"Maria\", \"email\": \"maria@email.com\", \"password\": \"123456\"}"}}},
+      {"name": "Erro 400 - login sem senha", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{baseUrl}}/login", "body": {"mode": "raw", "raw": "{\"email\": \"admin@email.com\"}"}}},
+      {"name": "Logout", "request": {"method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{baseUrl}}/logout"}}
+    ]},
+    {"name": "Perfumes", "item": [
+      {"name": "Listar", "request": {"method": "GET", "header": [], "url": "{{baseUrl}}/perfumes"}},
+      {"name": "Filtrar por marca", "request": {"method": "GET", "header": [], "url": "{{baseUrl}}/perfumes?brand=1"}},
+      {"name": "Buscar por id", "request": {"method": "GET", "header": [], "url": "{{baseUrl}}/perfumes/1"}},
+      {"name": "Criar", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{baseUrl}}/perfumes", "body": {"mode": "raw", "raw": "{\"name\": \"Miss Dior\", \"releaseYear\": 1947, \"brandId\": 2}"}}, "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.collectionVariables.set('perfumeId', pm.response.json().id);"]}}]},
+      {"name": "Atualizar", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{baseUrl}}/perfumes/{{perfumeId}}", "body": {"mode": "raw", "raw": "{\"name\": \"Miss Dior\", \"releaseYear\": 2021, \"brandId\": 2}"}}},
+      {"name": "Excluir", "request": {"method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{baseUrl}}/perfumes/{{perfumeId}}"}},
+      {"name": "Erro 404 - perfume nao existe", "request": {"method": "GET", "header": [], "url": "{{baseUrl}}/perfumes/999"}},
+      {"name": "Erro 400 - dados incompletos", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{baseUrl}}/perfumes", "body": {"mode": "raw", "raw": "{\"name\": \"Sem ano\"}"}}},
+      {"name": "Erro 401 - sem login", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{baseUrl}}/perfumes", "body": {"mode": "raw", "raw": "{\"name\": \"Teste\", \"releaseYear\": 2000, \"brandId\": 1}"}}},
+      {"name": "Erro 405 - metodo nao permitido", "request": {"method": "PATCH", "header": [], "url": "{{baseUrl}}/perfumes"}}
+    ]}
+  ]
+}
