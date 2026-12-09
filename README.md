@@ -37,6 +37,11 @@ Gostei de separar porque, quando dá erro, fica mais fácil saber onde procurar.
 | POST | `/register` | cria uma conta | 201, 400, 409, 500 |
 | POST | `/login` | entra e recebe o token | 200, 400, 401, 500 |
 | POST | `/logout` | sai | 200, 401, 500 |
+| GET | `/brands` | lista as marcas | 200, 500 |
+| GET | `/brands/:id` | mostra uma marca | 200, 404, 500 |
+| POST | `/brands` | cadastra (só admin) | 201, 400, 401, 403, 409, 500 |
+| PUT | `/brands/:id` | edita (só admin) | 200, 400, 401, 403, 404, 409, 500 |
+| DELETE | `/brands/:id` | apaga (só admin) | 200, 401, 403, 404, 409, 500 |
 
 Para testar como admin: `admin@email.com` e senha `admin123`. Mande o token no cabeçalho `Authorization: Bearer SEU_TOKEN`.
 
@@ -44,6 +49,9 @@ Para testar como admin: `admin@email.com` e senha `admin123`. Mande o token no c
 - `GET /perfumes/1` devolve `{ "id": 1, "name": "Chanel No. 5", "releaseYear": 1921, "brandId": 1, "brand": "Chanel" }`
 - `POST` e `PUT` recebem `{ "name": "Miss Dior", "releaseYear": 1947, "brandId": 2 }` e devolvem o perfume salvo
 - `DELETE /perfumes/7` devolve `{ "message": "Perfume deleted" }`
+- `GET /brands/1` devolve `{ "id": 1, "name": "Chanel", "country": "França" }`
+- `POST` e `PUT` em `/brands` recebem `{ "name": "Avon", "country": "Estados Unidos" }` e devolvem a marca salva
+- `DELETE /brands/5` devolve `{ "message": "Brand deleted" }`
 
 ## Referências
 NODE.JS. HTTP. Disponível em: https://nodejs.org/api/http.html. Acesso em: 8 dez. 2026.
