@@ -12,6 +12,14 @@ const server = http.createServer(async (req, res) => {
     if (error.code === 'ER_NO_REFERENCED_ROW_2') {
       return sendJson(res, 400, { error: 'Brand not found' });
     }
+    // nome de marca repetido
+    if (error.code === 'ER_DUP_ENTRY') {
+      return sendJson(res, 409, { error: 'Already registered' });
+    }
+    // não deixa apagar marca que tem perfume
+    if (error.code === 'ER_ROW_IS_REFERENCED_2') {
+      return sendJson(res, 409, { error: 'Brand has perfumes' });
+    }
     console.log(error);
     sendJson(res, 500, { error: 'Internal server error' });
   }
